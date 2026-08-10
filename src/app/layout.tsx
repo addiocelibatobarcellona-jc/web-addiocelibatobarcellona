@@ -6,6 +6,7 @@ import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { getContent } from "@/lib/content";
 import SiteChrome from "@/components/SiteChrome";
+import GoogleTagManager from "@/components/GoogleTagManager";
 import { fetchCookieBanner } from "@/sanity/lib/queries";
 import legalJson from "../../public/legal.json";
 
@@ -105,6 +106,15 @@ export default async function RootLayout({
         <link rel="dns-prefetch" href="https://cdn.sanity.io" />
       </head>
       <body className="bg-[#080808] text-white antialiased font-jakarta">
+        {/* GTM noscript fallback — immediately after <body> as required */}
+        <noscript>
+          <iframe
+            src="https://www.googletagmanager.com/ns.html?id=GTM-M6BMVW8"
+            height="0" width="0"
+            style={{ display: "none", visibility: "hidden" }}
+          />
+        </noscript>
+        <GoogleTagManager />
         <SiteChrome
           links={data.navbar.links as NavLink[]}
           extraMobileLinks={(data.navbar.mobile_extra_links ?? []) as NavLink[]}
