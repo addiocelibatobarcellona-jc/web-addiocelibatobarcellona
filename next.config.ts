@@ -2,6 +2,10 @@ import type { NextConfig } from "next";
 import path from "path";
 
 const nextConfig: NextConfig = {
+  // Trailing slashes are canonical for this site (matches all sitemaps and canonical tags).
+  // Without this, Next.js 16 strips trailing slashes with 308 redirects, causing a universal
+  // canonical mismatch that Google reports as "Page with redirect" for every sitemap URL.
+  trailingSlash: true,
   images: {
     remotePatterns: [
       { protocol: "https", hostname: "images.unsplash.com" },
@@ -89,46 +93,51 @@ const nextConfig: NextConfig = {
     ];
   },
   async redirects() {
-    const CONTACT = "/addio-al-celibato-barcellona-contatti";
+    // Destinations include trailing slashes to match trailingSlash:true and avoid a 2-hop chain.
+    const CONTACT = "/addio-al-celibato-barcellona-contatti/";
     const NIGHT    = "/attivita/notturne";
     const DAY      = "/attivita/pomeridiane";
 
+    // Handles both /foo and /foo/ as sources pointing to the same destination.
     const make301 = (source: string, destination: string) => [
       { source, destination, permanent: true },
       { source: `${source}/`, destination, permanent: true },
     ];
 
     return [
-      // ── AMP URLs (old WordPress generated /amp/ variants) ─────────────────
-      { source: "/:path*/amp",  destination: "/:path*",  permanent: true },
+      // ── AMP URLs (old WordPress /amp/ variants) ───────────────────────────
+      // Both with and without trailing slash redirect to the canonical URL (with trailing slash).
+      { source: "/:path*/amp",  destination: "/:path*/", permanent: true },
       { source: "/:path*/amp/", destination: "/:path*/", permanent: true },
       // ── Root-level WP pages no longer in Next.js ──────────────────────────
-      ...make301("/addio-al-celibato-tutti-al-mare",                   `${DAY}/addio-celibato-tutti-al-mare-barcellona`),
-      ...make301("/addio-al-celibato-barcellona-collettivo",           `${NIGHT}/addio-al-celibato-collettivo`),
-      ...make301("/addio-celibato-barcellona-spogliarello-limousine-silver", `${NIGHT}/addio-al-celibato-con-spogliarellista-e-limousine`),
+      ...make301("/addio-al-celibato-tutti-al-mare",                   `${DAY}/addio-celibato-tutti-al-mare-barcellona/`),
+      ...make301("/addio-al-celibato-barcellona-collettivo",           `${NIGHT}/addio-al-celibato-collettivo/`),
+      ...make301("/addio-celibato-barcellona-spogliarello-limousine-silver", `${NIGHT}/addio-al-celibato-con-spogliarellista-e-limousine/`),
       ...make301("/addio-al-celibato-barcellona-bunny",                CONTACT),
-      ...make301("/body-sushi",                                        `${NIGHT}/body-sushi`),
-      ...make301("/recensioni",                                        "/chi-siamo-idee-per-laddio-al-celibato"),
+      ...make301("/body-sushi",                                        `${NIGHT}/body-sushi/`),
+      ...make301("/recensioni",                                        "/chi-siamo-idee-per-laddio-al-celibato/"),
       ...make301("/scrivi-una-recensione",                             CONTACT),
       ...make301("/conferma",                                          "/"),
-      ...make301("/addio-al-celibato-barcellona-privacy",              "/addio-celibato-barcellona-cookie-policy"),
-      ...make301("/migliori-discoteche-barcellona",                    "/addio-al-nubilato/migliori-discoteche-barcellona"),
+      ...make301("/addio-al-celibato-barcellona-privacy",              "/addio-celibato-barcellona-cookie-policy/"),
+      ...make301("/migliori-discoteche-barcellona",                    "/addio-al-nubilato/migliori-discoteche-barcellona/"),
       // ── Daytime WP pages without dedicated Next.js activity page ──────────
-      ...make301(`${DAY}/addio-al-celibato-paintball-indoor`,         `${DAY}/addio-al-celibato-paintball-outdoor`),
+      ...make301(`${DAY}/addio-al-celibato-paintball-indoor`,         `${DAY}/addio-al-celibato-paintball-outdoor/`),
       ...make301(`${DAY}/addio-al-celibato-laser-combat-outdoor`,     CONTACT),
       ...make301(`${DAY}/addio-al-celibato-quad-revolution`,          CONTACT),
-      ...make301(`${DAY}/crazy-catamaran-party`,                      `${DAY}/addio-al-celibato-catamarano-barcellona`),
-      ...make301(`${DAY}/la-beerbike`,                                `${DAY}/addio-al-celibato-beerbike`),
+      ...make301(`${DAY}/crazy-catamaran-party`,                      `${DAY}/addio-al-celibato-catamarano-barcellona/`),
+      ...make301(`${DAY}/la-beerbike`,                                `${DAY}/addio-al-celibato-beerbike/`),
       // ── Night WP URL aliases ───────────────────────────────────────────────
-      ...make301(`${NIGHT}/cena-strip-disco`,                         `${NIGHT}/addio-al-celibato-con-spogliarellista`),
-      ...make301(`${NIGHT}/cena-limo-strip-disco`,                    `${NIGHT}/addio-al-celibato-con-spogliarellista-e-limousine`),
+      ...make301(`${NIGHT}/cena-strip-disco`,                         `${NIGHT}/addio-al-celibato-con-spogliarellista/`),
+      ...make301(`${NIGHT}/cena-limo-strip-disco`,                    `${NIGHT}/addio-al-celibato-con-spogliarellista-e-limousine/`),
       // ── Night WP pages without dedicated Next.js activity page ────────────
-      ...make301(`${NIGHT}/migliori-discoteche-barcellona`,           "/addio-al-nubilato/migliori-discoteche-barcellona"),
+      ...make301(`${NIGHT}/migliori-discoteche-barcellona`,           "/addio-al-nubilato/migliori-discoteche-barcellona/"),
       ...make301(`${NIGHT}/addio-al-celibato-barcellona-bunny`,       CONTACT),
     ];
   },
   async rewrites() {
-    // Each WordPress URL needs both with and without trailing slash
+    // Each WordPress URL needs both with and without trailing slash.
+    // The without-trailing-slash variant is kept for completeness; with trailingSlash:true
+    // the 308 redirect fires first for non-slash URLs, but the rewrite catches both.
     const wpRoutes = [
       { wp: "/attivita",            next: "/activities" },
       { wp: "/attivita/notturne",   next: "/activities/night" },
