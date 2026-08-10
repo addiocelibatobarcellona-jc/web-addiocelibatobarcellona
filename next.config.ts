@@ -99,6 +99,9 @@ const nextConfig: NextConfig = {
     ];
 
     return [
+      // ── AMP URLs (old WordPress generated /amp/ variants) ─────────────────
+      { source: "/:path*/amp",  destination: "/:path*",  permanent: true },
+      { source: "/:path*/amp/", destination: "/:path*/", permanent: true },
       // ── Root-level WP pages no longer in Next.js ──────────────────────────
       ...make301("/addio-al-celibato-tutti-al-mare",                   `${DAY}/addio-celibato-tutti-al-mare-barcellona`),
       ...make301("/addio-al-celibato-barcellona-collettivo",           `${NIGHT}/addio-al-celibato-collettivo`),
