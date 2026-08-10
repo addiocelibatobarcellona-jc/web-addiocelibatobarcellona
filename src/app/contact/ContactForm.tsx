@@ -4,6 +4,7 @@ import { useActionState, useEffect, useRef } from "react";
 import Script from "next/script";
 import { submitContact, type FormState } from "./actions";
 import { ArrowRight } from "lucide-react";
+import { pushEvent } from "@/lib/gtm";
 
 declare global {
   interface Window {
@@ -21,6 +22,8 @@ export default function ContactForm() {
   useEffect(() => {
     if (state.status === "error") {
       window.turnstile?.reset();
+    } else if (state.status === "success") {
+      pushEvent("form_submit", { form_type: "contact" });
     }
   }, [state]);
 

@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, ReactNode } from "react";
+import { pushEvent } from "@/lib/gtm";
 
 interface Props {
   children: ReactNode;
@@ -9,9 +10,10 @@ interface Props {
   style?: React.CSSProperties;
   target?: string;
   rel?: string;
+  trackLabel?: string;
 }
 
-export default function MagneticButton({ children, href, className = "", style, target, rel }: Props) {
+export default function MagneticButton({ children, href, className = "", style, target, rel, trackLabel }: Props) {
   const wrapRef = useRef<HTMLDivElement>(null);
   const innerRef = useRef<HTMLDivElement>(null);
 
@@ -33,8 +35,12 @@ export default function MagneticButton({ children, href, className = "", style, 
     inner.style.transition = "transform 0.55s cubic-bezier(0.33,1,0.68,1)";
   };
 
+  const handleClick = trackLabel
+    ? () => pushEvent("cta_click", { cta_label: trackLabel })
+    : undefined;
+
   const inner = href ? (
-    <a href={href} className={className} style={style} target={target} rel={rel}>
+    <a href={href} className={className} style={style} target={target} rel={rel} onClick={handleClick}>
       {children}
     </a>
   ) : (

@@ -1,6 +1,7 @@
 "use client";
 import { useState, useRef, useEffect } from "react";
 import { X, Send } from "lucide-react";
+import { pushEvent } from "@/lib/gtm";
 
 interface Props {
   phone: string;
@@ -17,6 +18,7 @@ export default function WhatsAppWidget({ phone }: Props) {
 
   const send = () => {
     const text = message.trim() || "Ciao! Vorrei un preventivo per il mio addio al celibato a Barcellona.";
+    pushEvent("whatsapp_send");
     window.open(`https://wa.me/${phone}?text=${encodeURIComponent(text)}`, "_blank");
     setOpen(false);
     setMessage("");
@@ -142,7 +144,7 @@ export default function WhatsAppWidget({ phone }: Props) {
 
       {/* ── Floating button ── */}
       <button
-        onClick={() => setOpen(o => !o)}
+        onClick={() => { if (!open) pushEvent("whatsapp_open"); setOpen(o => !o); }}
         aria-label="Contattaci su WhatsApp"
         style={{
           position: "fixed",

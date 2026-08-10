@@ -300,6 +300,7 @@ export default async function HomePage() {
               href="/addio-al-celibato-barcellona-contatti"
               className="neon-cta"
               style={{ flexShrink: 0 }}
+              trackLabel="hero_preventivo_gratis"
             >
               PREVENTIVO GRATIS
             </MagneticButton>
