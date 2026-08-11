@@ -6,6 +6,7 @@ const nextConfig: NextConfig = {
   // Without this, Next.js 16 strips trailing slashes with 308 redirects, causing a universal
   // canonical mismatch that Google reports as "Page with redirect" for every sitemap URL.
   trailingSlash: true,
+  poweredByHeader: false,
   images: {
     remotePatterns: [
       { protocol: "https", hostname: "images.unsplash.com" },

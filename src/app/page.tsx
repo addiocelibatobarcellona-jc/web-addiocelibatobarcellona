@@ -1,6 +1,5 @@
 import { Metadata } from "next";
 import Image from "next/image";
-import { preload } from "react-dom";
 import {
   ArrowUpRight, ArrowRight,
   MapPin, Target, User,
@@ -148,10 +147,10 @@ const homeJsonLd = {
       ],
       "aggregateRating": {
         "@type": "AggregateRating",
-        "ratingValue": "4.9",
-        "bestRating": "5",
-        "ratingCount": "98",
-        "reviewCount": "98",
+        "ratingValue": 4.9,
+        "bestRating": 5,
+        "ratingCount": 98,
+        "reviewCount": 98,
       },
     },
     {
@@ -161,27 +160,12 @@ const homeJsonLd = {
       "name": "Addio al Celibato Barcellona",
       "publisher": { "@id": ORG_ID },
       "inLanguage": "it",
-      "potentialAction": {
-        "@type": "ReserveAction",
-        "name": "Richiedi Preventivo Gratuito",
-        "target": {
-          "@type": "EntryPoint",
-          "urlTemplate": `${BASE_URL}/addio-al-celibato-barcellona-contatti/`,
-          "actionPlatform": [
-            "http://schema.org/DesktopWebPlatform",
-            "http://schema.org/MobileWebPlatform",
-          ],
-        },
-      },
     },
   ],
 };
 
 export default async function HomePage() {
   const c = await getContent();
-
-  // Emit fetchpriority=high preload for LCP hero image (React 19 API)
-  preload("/images/2017-ADDIO-SPICY-MIX-S.jpg", { as: "image", fetchPriority: "high" });
 
   return (
     <div style={{ background: "#000", color: "#fff", overflowX: "hidden" }}>
@@ -212,7 +196,8 @@ export default async function HomePage() {
           src="/images/2017-ADDIO-SPICY-MIX-S.jpg"
           alt="Addio al Celibato Barcellona"
           fill
-          priority
+          fetchPriority="high"
+          loading="eager"
           sizes="100vw"
           style={{ objectFit: "cover", objectPosition: "center 30%" }}
         />

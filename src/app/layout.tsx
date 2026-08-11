@@ -101,8 +101,6 @@ export default async function RootLayout({
       className={`${bebas.variable} ${jakarta.variable}`}
     >
       <head>
-        {/* Preconnect for Sanity CDN image delivery */}
-        <link rel="preconnect" href="https://cdn.sanity.io" crossOrigin="anonymous" />
         <link rel="dns-prefetch" href="https://cdn.sanity.io" />
       </head>
       <body className="bg-[#080808] text-white antialiased font-jakarta">
