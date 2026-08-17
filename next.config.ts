@@ -106,6 +106,16 @@ const nextConfig: NextConfig = {
     ];
 
     return [
+      // ── non-www → www (301) ───────────────────────────────────────────────
+      // Ensures all traffic uses the canonical www domain; applies only when
+      // the request host is exactly addioalcelibato-barcellona.it (no www).
+      {
+        source: "/:path*",
+        has: [{ type: "host", value: "addioalcelibato-barcellona.it" }],
+        destination: "https://www.addioalcelibato-barcellona.it/:path*",
+        permanent: true,
+      },
+
       // ── AMP URLs (old WordPress /amp/ variants) ───────────────────────────
       // Both with and without trailing slash redirect to the canonical URL (with trailing slash).
       { source: "/:path*/amp",  destination: "/:path*/", permanent: true },
