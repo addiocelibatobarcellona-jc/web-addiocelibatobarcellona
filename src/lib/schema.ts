@@ -1,4 +1,4 @@
-export const BASE_URL = "https://www.addioalcelibato-barcellona.it" as const;
+export const BASE_URL = "https://addioalcelibato-barcellona.it" as const;
 
 /** Canonical @id for the Organization/LocalBusiness entity. */
 export const ORG_ID = `${BASE_URL}/#organization` as const;

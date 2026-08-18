@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import blogPosts from "../../../public/blog-posts.json";
 import activitiesDetail from "../../../public/activities-detail.json";
 
-const BASE = "https://www.addioalcelibato-barcellona.it";
+const BASE = "https://addioalcelibato-barcellona.it";
 
 type ActivityDetail = {
   slug: string; category: string; name: string; price: string | null;

@@ -106,13 +106,13 @@ const nextConfig: NextConfig = {
     ];
 
     return [
-      // ── non-www → www (301) ───────────────────────────────────────────────
-      // Ensures all traffic uses the canonical www domain; applies only when
-      // the request host is exactly addioalcelibato-barcellona.it (no www).
+      // ── www → non-www (301) ───────────────────────────────────────────────
+      // Canonical domain is non-www: all historical rankings, backlinks and
+      // Google impressions (2.95k vs 105) are on addioalcelibato-barcellona.it.
       {
         source: "/:path*",
-        has: [{ type: "host", value: "addioalcelibato-barcellona.it" }],
-        destination: "https://www.addioalcelibato-barcellona.it/:path*",
+        has: [{ type: "host", value: "www.addioalcelibato-barcellona.it" }],
+        destination: "https://addioalcelibato-barcellona.it/:path*",
         permanent: true,
       },
 

@@ -5,7 +5,7 @@ import SiteFooter from "@/components/SiteFooter";
 export const metadata: Metadata = {
   title: "Cookie Policy | Addio al Celibato Barcellona",
   description: "Informativa sui cookie del sito addioalcelibato-barcellona.it — Provvedimento Garante Privacy n. 229 dell'8/5/2014.",
-  alternates: { canonical: "https://www.addioalcelibato-barcellona.it/addio-celibato-barcellona-cookie-policy/" },
+  alternates: { canonical: "https://addioalcelibato-barcellona.it/addio-celibato-barcellona-cookie-policy/" },
   robots: { index: false, follow: false },
 };
 

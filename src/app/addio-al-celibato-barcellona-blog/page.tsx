@@ -7,13 +7,13 @@ import { getPaginatedPosts, formatDate } from "@/lib/blog";
 export const metadata: Metadata = {
   title: "Blog Addio al Celibato Barcellona – Idee, Consigli e Attività",
   description: "Idee, consigli e ispirazione per organizzare il perfetto addio al celibato o nubilato a Barcellona. Attività, prezzi, suggerimenti pratici.",
-  alternates: { canonical: "https://www.addioalcelibato-barcellona.it/addio-al-celibato-barcellona-blog/" },
+  alternates: { canonical: "https://addioalcelibato-barcellona.it/addio-al-celibato-barcellona-blog/" },
   openGraph: {
     title: "Blog Addio al Celibato Barcellona – Idee e Consigli",
     description: "Idee, consigli e ispirazione per organizzare il perfetto addio al celibato a Barcellona.",
     locale: "it_IT",
     type: "website",
-    url: "https://www.addioalcelibato-barcellona.it/addio-al-celibato-barcellona-blog/",
+    url: "https://addioalcelibato-barcellona.it/addio-al-celibato-barcellona-blog/",
     siteName: "Addio al Celibato Barcellona",
     images: [{ url: "/images/2017-ADDIO-SPICY-MIX-S.jpg", width: 1200, height: 630, alt: "Blog Addio al Celibato Barcellona" }],
   },

@@ -7,7 +7,7 @@ import { fetchPageSeo } from "@/sanity/lib/queries";
 
 const DEFAULT_TITLE = "Addio al Nubilato a Barcellona | Attività ed Idee dal 2017";
 const DEFAULT_DESC = "Organizziamo addii al nubilato a Barcellona dal 2017. Spogliarellista maschile, catamarano, limousine, cocktail lab e molto altro. Preventivo gratuito senza impegno.";
-const CANONICAL = "https://www.addioalcelibato-barcellona.it/addio-al-nubilato/";
+const CANONICAL = "https://addioalcelibato-barcellona.it/addio-al-nubilato/";
 const OG_IMAGE = "/images/2026-addio-nubilato-home-page-scaled.jpg";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -316,7 +316,7 @@ function ActivityCard({
 
 // ── Page ──────────────────────────────────────────────────────────────────────
 
-const BASE = "https://www.addioalcelibato-barcellona.it";
+const BASE = "https://addioalcelibato-barcellona.it";
 
 const nubilatoJsonLd = {
   "@context": "https://schema.org",

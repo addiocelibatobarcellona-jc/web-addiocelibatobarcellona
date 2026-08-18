@@ -7,7 +7,7 @@ import { fetchPageSeo } from "@/sanity/lib/queries";
 
 const DEFAULT_TITLE = "Contatti | Preventivo Gratis per il tuo Addio al Celibato a Barcellona";
 const DEFAULT_DESC = "Contattaci per un preventivo gratuito e senza impegno. Email, WhatsApp o telefono — ti rispondiamo in poche ore. Addio al celibato a Barcellona dal 2017.";
-const CANONICAL = "https://www.addioalcelibato-barcellona.it/addio-al-celibato-barcellona-contatti/";
+const CANONICAL = "https://addioalcelibato-barcellona.it/addio-al-celibato-barcellona-contatti/";
 
 export async function generateMetadata(): Promise<Metadata> {
   const seo = await fetchPageSeo("contactPage");
@@ -87,9 +87,9 @@ const contactJsonLd = {
   "@context": "https://schema.org",
   "@type": "ContactPage",
   "name": "Contatti – Addio al Celibato Barcellona",
-  "url": "https://www.addioalcelibato-barcellona.it/addio-al-celibato-barcellona-contatti/",
+  "url": "https://addioalcelibato-barcellona.it/addio-al-celibato-barcellona-contatti/",
   "description": "Contattaci per un preventivo gratuito. Risposta in poche ore. Addio al celibato e al nubilato a Barcellona dal 2017.",
-  "provider": { "@id": "https://www.addioalcelibato-barcellona.it/#organization" },
+  "provider": { "@id": "https://addioalcelibato-barcellona.it/#organization" },
 };
 
 export default async function Contatti() {

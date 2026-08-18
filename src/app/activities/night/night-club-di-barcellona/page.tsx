@@ -5,7 +5,7 @@ import { getContent } from "@/lib/content";
 import SiteFooter from "@/components/SiteFooter";
 import ActivityContactForm from "@/components/ActivityContactForm";
 
-const BASE_URL = "https://www.addioalcelibato-barcellona.it";
+const BASE_URL = "https://addioalcelibato-barcellona.it";
 const CANONICAL = `${BASE_URL}/attivita/notturne/night-club-di-barcellona/`;
 const HERO_IMG = "/images/2017-discotecas-barcelona-L-rLf7ov.jpeg";
 const ACTIVITY_NAME = "Night Club di Barcellona";

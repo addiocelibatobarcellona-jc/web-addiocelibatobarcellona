@@ -59,7 +59,7 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   const activity = await getActivity(slug);
   if (!activity) return {};
 
-  const canonical = `https://www.addioalcelibato-barcellona.it/addio-al-nubilato/${slug}/`;
+  const canonical = `https://addioalcelibato-barcellona.it/addio-al-nubilato/${slug}/`;
   const ogImage = activity.image ?? "/images/2026-addio-nubilato-home-page-scaled.jpg";
   const title = activity.meta_title ?? `${activity.name} | Addio al Nubilato Barcellona`;
   const description = activity.meta_desc ?? activity.intro;
@@ -88,7 +88,7 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
 }
 
 function buildBreadcrumbJsonLd(activity: NubilatoActivity) {
-  const BASE = "https://www.addioalcelibato-barcellona.it";
+  const BASE = "https://addioalcelibato-barcellona.it";
   return {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
@@ -101,7 +101,7 @@ function buildBreadcrumbJsonLd(activity: NubilatoActivity) {
 }
 
 function buildJsonLd(activity: NubilatoActivity) {
-  const BASE = "https://www.addioalcelibato-barcellona.it";
+  const BASE = "https://addioalcelibato-barcellona.it";
   const url = `${BASE}/addio-al-nubilato/${activity.slug}/`;
   const image = activity.image ? `${BASE}${activity.image}` : `${BASE}/images/2026-addio-nubilato-home-page-scaled.jpg`;
   const priceMatch = activity.price.match(/(\d+)/);

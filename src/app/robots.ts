@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 
-const BASE = "https://www.addioalcelibato-barcellona.it";
+const BASE = "https://addioalcelibato-barcellona.it";
 
 // LLM crawlers that should have full access
 const LLM_BOTS = [

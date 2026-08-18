@@ -17,7 +17,7 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   const post = await getPostBySlug(slug);
   if (!post) return {};
 
-  const canonical = `https://www.addioalcelibato-barcellona.it/${slug}/`;
+  const canonical = `https://addioalcelibato-barcellona.it/${slug}/`;
   const ogImage = post.featuredImage ?? "/images/2017-ADDIO-SPICY-MIX-S.jpg";
   return {
     title: `${post.title} | Addio al Celibato Barcellona`,
@@ -89,7 +89,7 @@ function renderMarkdown(md: string) {
 }
 
 function buildArticleJsonLd(post: Awaited<ReturnType<typeof getPostBySlug>> & object) {
-  const canonical = `https://www.addioalcelibato-barcellona.it/${post.slug}/`;
+  const canonical = `https://addioalcelibato-barcellona.it/${post.slug}/`;
   return {
     "@context": "https://schema.org",
     "@type": "BlogPosting",
@@ -99,22 +99,22 @@ function buildArticleJsonLd(post: Awaited<ReturnType<typeof getPostBySlug>> & ob
     "datePublished": post.date,
     "dateModified": post.date,
     "image": post.featuredImage
-      ? `https://www.addioalcelibato-barcellona.it${post.featuredImage.startsWith("/") ? post.featuredImage : "/" + post.featuredImage}`
-      : "https://www.addioalcelibato-barcellona.it/images/2017-ADDIO-SPICY-MIX-S.jpg",
+      ? `https://addioalcelibato-barcellona.it${post.featuredImage.startsWith("/") ? post.featuredImage : "/" + post.featuredImage}`
+      : "https://addioalcelibato-barcellona.it/images/2017-ADDIO-SPICY-MIX-S.jpg",
     "author": {
       "@type": "Organization",
-      "@id": "https://www.addioalcelibato-barcellona.it/#organization",
+      "@id": "https://addioalcelibato-barcellona.it/#organization",
       "name": "Addio al Celibato Barcellona",
-      "url": "https://www.addioalcelibato-barcellona.it/",
+      "url": "https://addioalcelibato-barcellona.it/",
     },
     "publisher": {
       "@type": "Organization",
-      "@id": "https://www.addioalcelibato-barcellona.it/#organization",
+      "@id": "https://addioalcelibato-barcellona.it/#organization",
       "name": "Addio al Celibato Barcellona",
-      "url": "https://www.addioalcelibato-barcellona.it/",
+      "url": "https://addioalcelibato-barcellona.it/",
       "logo": {
         "@type": "ImageObject",
-        "url": "https://www.addioalcelibato-barcellona.it/images/2017-logoaddioalcelibatoblancohori2-1.png",
+        "url": "https://addioalcelibato-barcellona.it/images/2017-logoaddioalcelibatoblancohori2-1.png",
       },
     },
     "mainEntityOfPage": { "@type": "WebPage", "@id": canonical },

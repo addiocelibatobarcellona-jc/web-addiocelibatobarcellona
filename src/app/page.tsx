@@ -21,10 +21,10 @@ export async function generateMetadata(): Promise<Metadata> {
     description: seo.metaDesc ?? DEFAULT_DESC,
     keywords: seo.metaKeywords ? seo.metaKeywords.join(", ") : DEFAULT_KEYWORDS,
     alternates: {
-      canonical: "https://www.addioalcelibato-barcellona.it/",
+      canonical: "https://addioalcelibato-barcellona.it/",
       languages: {
-        "it": "https://www.addioalcelibato-barcellona.it/",
-        "x-default": "https://www.addioalcelibato-barcellona.it/",
+        "it": "https://addioalcelibato-barcellona.it/",
+        "x-default": "https://addioalcelibato-barcellona.it/",
       },
     },
   };
@@ -107,7 +107,7 @@ function GridCard({ name, desc, price, href, tag, image }: {
 
 // ── Page ─────────────────────────────────────────────────────────────────────
 
-const BASE_URL = "https://www.addioalcelibato-barcellona.it";
+const BASE_URL = "https://addioalcelibato-barcellona.it";
 const ORG_ID = `${BASE_URL}/#organization`;
 
 const homeJsonLd = {

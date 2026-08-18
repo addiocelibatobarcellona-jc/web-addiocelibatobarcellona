@@ -101,7 +101,7 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   if (!activity) return {};
 
   const italianCat = toItalianCategory(category);
-  const canonical = `https://www.addioalcelibato-barcellona.it/attivita/${italianCat}/${slug}/`;
+  const canonical = `https://addioalcelibato-barcellona.it/attivita/${italianCat}/${slug}/`;
   const ogImage = resolveActivityImage(
     activity.coverImage ?? activity.gridImage,
     activity.images[0] ?? "/images/2017-ADDIO-SPICY-MIX-S.jpg"
@@ -133,7 +133,7 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
 }
 
 function buildBreadcrumbJsonLd(activity: ActivityDetail, category: string) {
-  const BASE = "https://www.addioalcelibato-barcellona.it";
+  const BASE = "https://addioalcelibato-barcellona.it";
   const italianCat = toItalianCategory(category);
   const catLabel = italianCat === "notturne" ? "Attività Notturne" : "Attività Pomeridiane";
   const catUrl = `${BASE}/attivita/${italianCat}/`;
@@ -150,7 +150,7 @@ function buildBreadcrumbJsonLd(activity: ActivityDetail, category: string) {
 
 function buildActivityJsonLd(activity: ActivityDetail, category: string, cardImage?: string) {
   const italianCat = toItalianCategory(category);
-  const BASE = "https://www.addioalcelibato-barcellona.it";
+  const BASE = "https://addioalcelibato-barcellona.it";
   const url = `${BASE}/attivita/${italianCat}/${activity.slug}/`;
   const imgRaw = cardImage ?? activity.images[0] ?? "/images/2017-ADDIO-SPICY-MIX-S.jpg";
   const image = imgRaw.startsWith("http") ? imgRaw : `${BASE}${imgRaw.startsWith("/") ? imgRaw : "/" + imgRaw}`;

@@ -3,7 +3,7 @@ import SiteFooter from "@/components/SiteFooter";
 import MagneticButton from "@/components/MagneticButton";
 import { fetchPageSeo } from "@/sanity/lib/queries";
 
-const BASE = "https://www.addioalcelibato-barcellona.it";
+const BASE = "https://addioalcelibato-barcellona.it";
 const CANONICAL = `${BASE}/domande-frequenti-addio-al-celibato/`;
 const DEFAULT_TITLE = "FAQ – Domande Frequenti | Addio al Celibato Barcellona";
 const DEFAULT_DESC = "Tutte le risposte alle domande più comuni sull'organizzazione di un addio al celibato o al nubilato a Barcellona: prezzi, prenotazione, pagamento, attività e altro.";

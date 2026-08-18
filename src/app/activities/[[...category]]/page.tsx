@@ -35,7 +35,7 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
     cat === "night" ? "/attivita/notturne/"
     : cat === "daytime" ? "/attivita/pomeridiane/"
     : "/attivita/";
-  const fullCanonical = `https://www.addioalcelibato-barcellona.it${canonical}`;
+  const fullCanonical = `https://addioalcelibato-barcellona.it${canonical}`;
   return {
     title: `${data.meta_title} | Dal 2017`,
     description: data.meta_desc,
@@ -197,7 +197,7 @@ export default async function ActivitiesPage({ params }: { params: Promise<Param
     : cat === "daytime" ? c.pomeridiane.activities
     : allActivities;
 
-  const BASE = "https://www.addioalcelibato-barcellona.it";
+  const BASE = "https://addioalcelibato-barcellona.it";
   const italianCat = cat === "night" ? "notturne" : cat === "daytime" ? "pomeridiane" : undefined;
   const pageUrl = italianCat ? `${BASE}/attivita/${italianCat}/` : `${BASE}/attivita/`;
 

@@ -31,7 +31,7 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://www.addioalcelibato-barcellona.it"),
+  metadataBase: new URL("https://addioalcelibato-barcellona.it"),
   title: "Addio al Celibato Barcellona | Dal 2017 – Miglior Prezzo Garantito",
   description:
     "Organizziamo addii al celibato e al nubilato a Barcellona dal 2017. Spogliarellista, limousine, catamarano, discoteche, paddle surf e molto altro. Preventivo gratuito!",
@@ -44,7 +44,7 @@ export const metadata: Metadata = {
       "La tua festa leggendaria a Barcellona. Miglior prezzo garantito dal 2017.",
     locale: "it_IT",
     type: "website",
-    url: "https://www.addioalcelibato-barcellona.it/",
+    url: "https://addioalcelibato-barcellona.it/",
     images: [
       {
         url: "/images/2017-ADDIO-SPICY-MIX-S.jpg",
@@ -63,10 +63,10 @@ export const metadata: Metadata = {
     images: ["/images/2017-ADDIO-SPICY-MIX-S.jpg"],
   },
   alternates: {
-    canonical: "https://www.addioalcelibato-barcellona.it/",
+    canonical: "https://addioalcelibato-barcellona.it/",
     languages: {
-      "it": "https://www.addioalcelibato-barcellona.it/",
-      "x-default": "https://www.addioalcelibato-barcellona.it/",
+      "it": "https://addioalcelibato-barcellona.it/",
+      "x-default": "https://addioalcelibato-barcellona.it/",
     },
   },
   robots: {

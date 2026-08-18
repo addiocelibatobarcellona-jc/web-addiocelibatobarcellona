@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import blogPosts from "../../../public/blog-posts.json";
 
-const BASE = "https://www.addioalcelibato-barcellona.it";
+const BASE = "https://addioalcelibato-barcellona.it";
 
 type BlogPost = { slug: string; date: string; featuredImage?: string | null };
 

@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 
-const BASE = "https://www.addioalcelibato-barcellona.it";
+const BASE = "https://addioalcelibato-barcellona.it";
 
 export const dynamic = "force-static";
 

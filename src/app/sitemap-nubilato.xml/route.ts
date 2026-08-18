@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 
-const BASE = "https://www.addioalcelibato-barcellona.it";
+const BASE = "https://addioalcelibato-barcellona.it";
 
 const NUBILATO: Array<{ slug: string; lastmod: string; image?: string }> = [
   { slug: "addio-al-nubilato-con-spogliarellista-a-barcellona", lastmod: "2026-02-02", image: "/images/2026-cena-strip-disco-nubilato-1.png" },
