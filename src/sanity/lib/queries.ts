@@ -56,6 +56,7 @@ const ACTIVITY_FIELDS = groq`
   category,
   name,
   price,
+  price_note,
   intro,
   includes,
   description,

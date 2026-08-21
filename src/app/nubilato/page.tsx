@@ -48,7 +48,8 @@ const ACTIVITIES = [
   {
     name: "Cena Strip Disco",
     desc: "Cena con open bar, spettacolo di striptease maschile e ingresso in discoteca. La serata classica per eccellenza.",
-    price: "74€ / persona",
+    price: "79€ / persona",
+    priceNote: "(prezzo per 10 persone)",
     tag: "Best Seller",
     image: "/images/2026-cena-strip-disco-nubilato-1.png",
     href: NUB("addio-al-nubilato-con-spogliarellista-a-barcellona"),
@@ -57,6 +58,7 @@ const ACTIVITIES = [
     name: "All Inclusive Gold",
     desc: "La formula completa: cena, limousine, striptease e discoteca. Nessun pensiero, solo divertimento.",
     price: "115€ / persona",
+    priceNote: "(prezzo per 10 persone)",
     tag: "Premium",
     image: "/images/2017-All-Inclusive-Gold-Nubilato.jpg",
     href: NUB("addio-nubilato-spogliarellista-limousine-barcellona"),
@@ -73,6 +75,7 @@ const ACTIVITIES = [
     name: "Cena Limo Disco",
     desc: "Cena con open bar, giro in lussuosa limousine e ingresso in discoteca per una serata da star.",
     price: "89€ / persona",
+    priceNote: "(prezzo per 10 persone)",
     tag: null,
     image: "/images/2017-CENALIMODISCO-S.jpg",
     href: "/attivita/notturne/addio-al-celibato-con-limousine/",
@@ -81,6 +84,7 @@ const ACTIVITIES = [
     name: "Strip Show",
     desc: "Show di striptease maschile professionale in sala privata. Semplice, diretto e sempre efficace.",
     price: "27€ / persona",
+    priceNote: "(prezzo per 10 persone)",
     tag: null,
     image: "/images/2017-Stri-show-nubilato-S.jpg",
     href: NUB("addio-nubilato-spogliarellista-show-barcellona"),
@@ -89,6 +93,7 @@ const ACTIVITIES = [
     name: "Cheeky Butler",
     desc: "Un maggiordomo con pochissimi vestiti al vostro servizio per tutta la serata. Sorprese garantite.",
     price: "32€ / persona",
+    priceNote: "(prezzo per 10 persone)",
     tag: null,
     image: "/images/2018-Cheeky-Butler-3.jpg",
     href: NUB("cheeky-butler-barcellona"),
@@ -97,6 +102,7 @@ const ACTIVITIES = [
     name: "Caccia al Tesoro",
     desc: "Tour di Barcellona in stile caccia al tesoro: prove, missioni segrete e tanto divertimento per il gruppo.",
     price: "45€ / persona",
+    priceNote: "(prezzo per 10 persone)",
     tag: null,
     image: "/images/2024-journey-1130732_1280.jpg",
     href: NUB("caccia-al-tesoro-addio-nubilato-barcellona"),
@@ -121,6 +127,7 @@ const ACTIVITIES = [
     name: "LimoBus",
     desc: "Open bar in movimento sul lussuoso limo-bus. Un dance floor su ruote per le strade di Barcellona.",
     price: "42€ / persona",
+    priceNote: "(prezzo per 10 persone)",
     tag: null,
     image: "/images/2017-Limobus-S.jpg",
     href: NUB("addio-al-nubilato-barcellona-limobus"),
@@ -129,6 +136,7 @@ const ACTIVITIES = [
     name: "Giretto in Limousine",
     desc: "Tour panoramico di Barcellona a bordo di una limousine di lusso con spumante incluso.",
     price: "39€ / persona",
+    priceNote: "(prezzo per 10 persone)",
     tag: null,
     image: "/images/2017-GIRETTO-IN-LIMO.jpg",
     href: NUB("addio-nubilato-giretto-limo"),
@@ -145,6 +153,7 @@ const ACTIVITIES = [
     name: "La Beerbike",
     desc: "Pedalate, cantate e bevete birra per le strade di Barcellona su questo mezzo assolutamente unico.",
     price: "50€ / persona",
+    priceNote: "(prezzo per 10 persone)",
     tag: "Classico",
     image: "/images/2017-Bici-birra-1.jpg",
     href: "/attivita/pomeridiane/addio-nubilato-beerbike-barcellona/",
@@ -228,8 +237,8 @@ const WHY_US = [
 // ── Components ────────────────────────────────────────────────────────────────
 
 function ActivityCard({
-  name, desc, price, tag, image, href,
-}: { name: string; desc: string; price: string; tag: string | null; image: string | null; href: string }) {
+  name, desc, price, priceNote, tag, image, href,
+}: { name: string; desc: string; price: string; priceNote?: string; tag: string | null; image: string | null; href: string }) {
   return (
     <a
       href={href}
@@ -303,9 +312,22 @@ function ActivityCard({
             display: "flex", alignItems: "center", justifyContent: "space-between",
             borderTop: "1px solid rgba(255,255,255,0.12)", paddingTop: "0.6rem",
           }}>
-            <span style={{ fontFamily: "var(--font-bebas)", fontSize: "2rem", letterSpacing: "0.02em", color: "#fff" }}>
-              {price}
-            </span>
+            <div>
+              <span style={{ fontFamily: "var(--font-bebas)", fontSize: "2rem", letterSpacing: "0.02em", color: "#fff" }}>
+                {price}
+              </span>
+              {priceNote && (
+                <span style={{
+                  display: "block",
+                  fontSize: "0.62rem",
+                  color: "rgba(255,255,255,0.4)",
+                  letterSpacing: "0.06em",
+                  marginTop: "0.1rem",
+                }}>
+                  {priceNote}
+                </span>
+              )}
+            </div>
             <ArrowUpRight size={14} style={{ color: "rgba(255,255,255,0.5)" }} />
           </div>
         </div>

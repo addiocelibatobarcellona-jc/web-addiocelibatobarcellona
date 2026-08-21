@@ -16,6 +16,7 @@ interface ActivityDetail {
   category: "notturne" | "pomeridiane";
   name: string;
   price: string | null;
+  price_note?: string | null;
   intro: string;
   includes: string[];
   description: string;
@@ -34,6 +35,7 @@ interface SanityActivity {
   category: "night" | "daytime" | "nubilato";
   name: string;
   price: string | null;
+  price_note?: string | null;
   intro: string;
   includes: string[];
   description: string;
@@ -274,21 +276,34 @@ export default async function ActivityDetailPage({ params }: { params: Promise<P
             {activity.name}
           </h1>
           {activity.price && (
-            <div style={{
-              display: "inline-flex",
-              alignItems: "center",
-              gap: "0.5rem",
-              background: "var(--blue)",
-              padding: "0.5rem 1.25rem",
-            }}>
-              <span style={{
-                fontFamily: "var(--font-bebas)",
-                fontSize: "clamp(1rem, 2vw, 1.3rem)",
-                letterSpacing: "0.06em",
-                color: "#fff",
+            <div>
+              <div style={{
+                display: "inline-flex",
+                alignItems: "center",
+                gap: "0.5rem",
+                background: "var(--blue)",
+                padding: "0.5rem 1.25rem",
               }}>
-                {activity.price}
-              </span>
+                <span style={{
+                  fontFamily: "var(--font-bebas)",
+                  fontSize: "clamp(1rem, 2vw, 1.3rem)",
+                  letterSpacing: "0.06em",
+                  color: "#fff",
+                }}>
+                  {activity.price}
+                </span>
+              </div>
+              {activity.price_note && (
+                <span style={{
+                  display: "block",
+                  fontSize: "0.72rem",
+                  color: "rgba(255,255,255,0.45)",
+                  letterSpacing: "0.08em",
+                  marginTop: "0.35rem",
+                }}>
+                  {activity.price_note}
+                </span>
+              )}
             </div>
           )}
         </div>

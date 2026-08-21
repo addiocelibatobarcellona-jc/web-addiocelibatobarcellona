@@ -46,6 +46,12 @@ export const activity = defineType({
       group: "content",
     }),
     defineField({
+      name: "price_note",
+      title: "Nota prezzo (es. prezzo per 10 persone)",
+      type: "string",
+      group: "content",
+    }),
+    defineField({
       name: "intro",
       title: "Intro (primo paragrafo e meta desc fallback)",
       type: "text",

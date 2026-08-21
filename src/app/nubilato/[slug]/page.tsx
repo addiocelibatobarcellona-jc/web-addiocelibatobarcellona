@@ -12,6 +12,7 @@ interface NubilatoActivity {
   name: string;
   tag: string | null;
   price: string;
+  price_note?: string | null;
   intro: string;
   description: string;
   includes: string[];
@@ -34,6 +35,7 @@ async function getActivity(slug: string): Promise<NubilatoActivity | undefined> 
   try {
     const sanity = await client.fetch<{
       slug: string; name: string; tag?: string | null; price: string;
+      price_note?: string | null;
       intro: string; description: string; includes: string[];
       notes?: string | null; images?: string[]; body_html?: string;
       meta_title?: string; meta_desc?: string; keywords?: string[];
@@ -43,6 +45,7 @@ async function getActivity(slug: string): Promise<NubilatoActivity | undefined> 
         ...sanity,
         tag: sanity.tag ?? null,
         notes: sanity.notes ?? null,
+        price_note: sanity.price_note ?? null,
         image: sanity.images?.[0] ?? null,
       };
     }
@@ -205,14 +208,27 @@ export default async function NubilatoActivityPage({ params }: { params: Promise
                 {activity.tag}
               </span>
             )}
-            <span style={{
-              fontFamily: "var(--font-bebas)",
-              fontSize: "clamp(1.8rem, 3vw, 2.5rem)",
-              letterSpacing: "0.02em",
-              color: "var(--blue)",
-            }}>
-              {activity.price}
-            </span>
+            <div>
+              <span style={{
+                fontFamily: "var(--font-bebas)",
+                fontSize: "clamp(1.8rem, 3vw, 2.5rem)",
+                letterSpacing: "0.02em",
+                color: "var(--blue)",
+              }}>
+                {activity.price}
+              </span>
+              {activity.price_note && (
+                <span style={{
+                  display: "block",
+                  fontSize: "0.72rem",
+                  color: "rgba(255,255,255,0.45)",
+                  letterSpacing: "0.08em",
+                  marginTop: "0.1rem",
+                }}>
+                  {activity.price_note}
+                </span>
+              )}
+            </div>
           </div>
         </div>
       </section>
@@ -308,16 +324,26 @@ export default async function NubilatoActivityPage({ params }: { params: Promise
                   marginTop: "1.5rem",
                   paddingTop: "1.5rem",
                   borderTop: "1px solid rgba(255,255,255,0.08)",
-                  display: "flex",
-                  alignItems: "baseline",
-                  gap: "0.5rem",
                 }}>
-                  <span style={{ fontFamily: "var(--font-bebas)", fontSize: "2.5rem", color: "#fff" }}>
-                    {activity.price}
-                  </span>
-                  <span style={{ fontSize: "0.75rem", color: "rgba(255,255,255,0.35)", textTransform: "uppercase", letterSpacing: "0.1em" }}>
-                    a persona
-                  </span>
+                  <div style={{ display: "flex", alignItems: "baseline", gap: "0.5rem" }}>
+                    <span style={{ fontFamily: "var(--font-bebas)", fontSize: "2.5rem", color: "#fff" }}>
+                      {activity.price}
+                    </span>
+                    <span style={{ fontSize: "0.75rem", color: "rgba(255,255,255,0.35)", textTransform: "uppercase", letterSpacing: "0.1em" }}>
+                      a persona
+                    </span>
+                  </div>
+                  {activity.price_note && (
+                    <span style={{
+                      display: "block",
+                      fontSize: "0.72rem",
+                      color: "rgba(255,255,255,0.35)",
+                      letterSpacing: "0.06em",
+                      marginTop: "0.25rem",
+                    }}>
+                      {activity.price_note}
+                    </span>
+                  )}
                 </div>
               </div>
             )}
