@@ -1,7 +1,7 @@
 import { groq } from "next-sanity";
 import { client } from "./client";
 
-const REVALIDATE = { next: { revalidate: 60 } } as const;
+const REVALIDATE = { next: { revalidate: 3600 } } as const;
 
 // ── SEO helper ────────────────────────────────────────────────────────────────
 

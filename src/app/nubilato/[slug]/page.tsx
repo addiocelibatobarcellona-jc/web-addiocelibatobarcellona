@@ -39,7 +39,7 @@ async function getActivity(slug: string): Promise<NubilatoActivity | undefined> 
       intro: string; description: string; includes: string[];
       notes?: string | null; images?: string[]; body_html?: string;
       meta_title?: string; meta_desc?: string; keywords?: string[];
-    } | null>(ACTIVITY_BY_SLUG_QUERY, { slug }, { next: { revalidate: 60 } });
+    } | null>(ACTIVITY_BY_SLUG_QUERY, { slug }, { next: { revalidate: 3600 } });
     if (sanity) {
       return {
         ...sanity,

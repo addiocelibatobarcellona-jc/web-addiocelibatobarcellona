@@ -136,8 +136,8 @@ export async function getContent(): Promise<SiteContent> {
 
   try {
     const [s, h] = await Promise.all([
-      client.fetch(SITE_SETTINGS_QUERY, {}, { next: { revalidate: 60 } }),
-      client.fetch(HOME_PAGE_QUERY, {}, { next: { revalidate: 60 } }),
+      client.fetch(SITE_SETTINGS_QUERY, {}, { next: { revalidate: 3600 } }),
+      client.fetch(HOME_PAGE_QUERY, {}, { next: { revalidate: 3600 } }),
     ]);
 
     return {

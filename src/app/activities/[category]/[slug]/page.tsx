@@ -63,7 +63,7 @@ async function getActivity(urlCategory: string, slug: string): Promise<(Activity
     const sanity = await client.fetch<SanityActivity | null>(
       ACTIVITY_BY_SLUG_QUERY,
       { slug },
-      { next: { revalidate: 60 } }
+      { next: { revalidate: 3600 } }
     );
     if (sanity && sanity.category !== "nubilato") {
       return {
