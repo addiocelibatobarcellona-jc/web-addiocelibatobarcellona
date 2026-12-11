@@ -79,7 +79,7 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
       locale: "it_IT",
       type: "website",
       siteName: "Addio al Celibato Barcellona",
-      images: [{ url: ogImage, width: 1200, height: 630, alt: activity.name }],
+      images: [{ url: ogImage, alt: activity.name }],
     },
     twitter: {
       card: "summary_large_image",
@@ -349,7 +349,7 @@ export default async function NubilatoActivityPage({ params }: { params: Promise
             )}
 
             <a
-              href="/addio-al-celibato-barcellona-contatti"
+              href="/addio-al-celibato-barcellona-contatti/"
               style={{
                 display: "flex", alignItems: "center", justifyContent: "center", gap: "0.5rem",
                 background: "var(--blue)", color: "#fff",
@@ -379,7 +379,7 @@ export default async function NubilatoActivityPage({ params }: { params: Promise
       {/* ── BACK LINK ── */}
       <div style={{ padding: "0 6vw 5rem" }}>
         <a
-          href="/addio-al-nubilato"
+          href="/addio-al-nubilato/"
           style={{
             fontSize: "0.75rem", letterSpacing: "0.18em", textTransform: "uppercase",
             color: "rgba(255,255,255,0.35)", textDecoration: "none",

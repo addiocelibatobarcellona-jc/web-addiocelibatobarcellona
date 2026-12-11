@@ -22,6 +22,7 @@ export const metadata: Metadata = {
     description:
       "Scopri i migliori lap dance, strip club e night club di Barcellona per un addio al celibato. Ecco anche le migliori discoteche per continuare la serata.",
     url: CANONICAL,
+    siteName: "Addio al Celibato Barcellona",
     locale: "it_IT",
     type: "website",
     images: [

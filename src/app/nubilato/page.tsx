@@ -449,7 +449,7 @@ export default async function NubilatoPage() {
           </ul>
           <div style={{ display: "flex", flexDirection: "column", alignItems: "center" }}>
             <a
-              href="/addio-al-celibato-barcellona-contatti"
+              href="/addio-al-celibato-barcellona-contatti/"
               style={{
                 display: "inline-flex", alignItems: "center", gap: "0.5rem",
                 fontFamily: "var(--font-bebas)", fontSize: "0.9rem", letterSpacing: "0.14em",
@@ -627,7 +627,7 @@ export default async function NubilatoPage() {
         </div>
         <div style={{ display: "flex", gap: "0.75rem", flexWrap: "wrap" }}>
           <a
-            href="/addio-al-celibato-barcellona-contatti"
+            href="/addio-al-celibato-barcellona-contatti/"
             style={{
               display: "inline-flex", alignItems: "center", gap: "0.5rem",
               fontFamily: "var(--font-bebas)", fontSize: "0.85rem", letterSpacing: "0.12em",

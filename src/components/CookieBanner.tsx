@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import { normalizeHref } from "@/lib/seo";
 
 interface BannerData {
   title: string;
@@ -75,7 +76,7 @@ export default function CookieBanner({ data }: { data: BannerData }) {
         <p style={{ fontSize: "0.82rem", lineHeight: 1.65, color: "#333", margin: 0 }}>
           {data.description}{" "}
           <a
-            href={data.policy_href}
+            href={normalizeHref(data.policy_href)}
             style={{ color: "var(--blue)", textDecoration: "underline", fontWeight: 600 }}
           >
             {data.policy_label}

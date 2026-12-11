@@ -1,8 +1,9 @@
 import type { MetadataRoute } from "next";
+import { SITE_URL } from "@/lib/seo";
 
-const BASE = "https://addioalcelibato-barcellona.it";
-
-// LLM crawlers that should have full access
+// LLM / search crawlers listed explicitly so their access is visible at a glance.
+// They get exactly the same rules as "*" (a named group overrides "*" entirely,
+// so it must repeat the disallow).
 const LLM_BOTS = [
   "GPTBot",          // OpenAI ChatGPT
   "ChatGPT-User",    // ChatGPT browsing
@@ -23,21 +24,20 @@ const LLM_BOTS = [
 export default function robots(): MetadataRoute.Robots {
   return {
     rules: [
-      // Default — allow everything except legal utility pages
       {
-        userAgent: "*",
-        allow: "/",
-        disallow: [
-          "/addio-celibato-barcellona-cookie-policy/",
-          "/addio-al-celibato-barcellona-contatti/conferma/",
+        userAgent: ["*", ...LLM_BOTS],
+        allow: [
+          "/",
+          // Kept crawlable on purpose: Google needs page JS/CSS to render, and
+          // all <Image> files are served from /_next/image (image search).
+          "/_next/static/chunks/",
+          "/_next/static/css/",
+          "/_next/image",
         ],
+        // Blocks the rest of /_next/ (fonts/media, build manifests, RSC data).
+        disallow: ["/_next/"],
       },
-      // Explicit full-access rules for LLM crawlers
-      ...LLM_BOTS.map((bot) => ({
-        userAgent: bot,
-        allow: "/",
-      })),
     ],
-    sitemap: `${BASE}/sitemap.xml`,
+    sitemap: `${SITE_URL}/sitemap.xml`,
   };
 }

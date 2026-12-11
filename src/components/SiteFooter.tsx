@@ -37,7 +37,7 @@ export default async function SiteFooter() {
               <p style={{ fontSize: "0.6rem", letterSpacing: "0.25em", textTransform: "uppercase", color: "var(--blue)", marginBottom: "1.25rem", fontWeight: 700 }}>Contatti</p>
               <ul style={{ listStyle: "none", padding: 0, margin: 0, display: "flex", flexDirection: "column", gap: "0.625rem" }}>
                 {[
-                  { href: "/addio-al-celibato-barcellona-contatti", label: "Contattaci", external: false },
+                  { href: "/addio-al-celibato-barcellona-contatti/", label: "Contattaci", external: false },
                   { href: `https://wa.me/${c.site.whatsapp}`, label: "WhatsApp", external: true },
                 ].map((l) => (
                   <li key={l.href}>

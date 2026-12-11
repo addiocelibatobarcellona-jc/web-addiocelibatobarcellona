@@ -124,7 +124,7 @@ export default function BottomNav({ links, extraMobileLinks = [], logoLine1, log
         <div style={{ flex: 1 }} />
 
         {/* CTA */}
-        <a href="/addio-al-celibato-barcellona-contatti" className="nav-cta">
+        <a href="/addio-al-celibato-barcellona-contatti/" className="nav-cta">
           <span className="nav-cta-label">PREVENTIVO GRATIS</span>
         </a>
 

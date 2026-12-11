@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { DEFAULT_OG_IMAGE } from "@/lib/seo";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { getContent } from "@/lib/content";
 import SiteFooter from "@/components/SiteFooter";
@@ -24,13 +25,13 @@ export async function generateMetadata(): Promise<Metadata> {
       type: "website",
       url: CANONICAL,
       siteName: "Addio al Celibato Barcellona",
-      images: [{ url: "/images/2017-ADDIO-SPICY-MIX-S.jpg", width: 1200, height: 630, alt: "Chi Siamo – Addio al Celibato Barcellona" }],
+      images: [{ ...DEFAULT_OG_IMAGE, alt: "Chi Siamo – Addio al Celibato Barcellona" }],
     },
     twitter: {
       card: "summary_large_image",
       title,
       description,
-      images: ["/images/2017-ADDIO-SPICY-MIX-S.jpg"],
+      images: [DEFAULT_OG_IMAGE.url],
     },
   };
 }
@@ -190,7 +191,7 @@ export default async function ChiSiamo() {
               <p style={{ fontSize: "1.05rem", lineHeight: 1.75, color: "rgba(255,255,255,0.75)" }}>
                 Noi di addioalcelibato-barcellona siamo un&apos;agenzia di Italiani che vivono qui da più di
                 20 anni, che conoscono la città alla perfezione e che sapranno darvi consigli ed idee su
-                misura per il vostro <a href="/attivita" style={{ color: "var(--blue)", textDecoration: "underline" }}>addio al celibato</a> o <a href="/addio-al-nubilato" style={{ color: "var(--blue)", textDecoration: "underline" }}>nubilato a Barcellona</a>.
+                misura per il vostro <a href="/attivita/" style={{ color: "var(--blue)", textDecoration: "underline" }}>addio al celibato</a> o <a href="/addio-al-nubilato/" style={{ color: "var(--blue)", textDecoration: "underline" }}>nubilato a Barcellona</a>.
               </p>
               <p style={{ fontSize: "1.05rem", lineHeight: 1.75, color: "rgba(255,255,255,0.75)" }}>
                 Scopri cosa dicono di noi i nostri clienti leggendo le loro{" "}
@@ -327,7 +328,7 @@ export default async function ChiSiamo() {
                 Organizziamo feste di addio al celibato a Barcellona di qualsiasi tipo e per qualsiasi
                 budget, offrendo svariatissime attività tanto notturne quanto diurne.
               </p>
-              <a href="/attivita" className="neon-cta" style={{ alignSelf: "flex-start", marginTop: "1rem" }}>
+              <a href="/attivita/" className="neon-cta" style={{ alignSelf: "flex-start", marginTop: "1rem" }}>
                 DAI UN&apos;OCCHIATA ALLE NOSTRE OFFERTE <ArrowUpRight size={15} />
               </a>
             </div>
@@ -381,10 +382,10 @@ export default async function ChiSiamo() {
           un preventivo su misura in poche ore.
         </p>
         <div style={{ display: "flex", gap: "1rem", flexWrap: "wrap", justifyContent: "center" }}>
-          <MagneticButton href="/addio-al-celibato-barcellona-contatti" className="neon-cta">
+          <MagneticButton href="/addio-al-celibato-barcellona-contatti/" className="neon-cta">
             PREVENTIVO GRATIS <ArrowRight size={16} />
           </MagneticButton>
-          <a href="/attivita" className="neon-cta" style={{ background: "transparent", color: "#000", borderColor: "#000" }}>
+          <a href="/attivita/" className="neon-cta" style={{ background: "transparent", color: "#000", borderColor: "#000" }}>
             VEDI LE ATTIVITÀ <ArrowUpRight size={16} />
           </a>
         </div>

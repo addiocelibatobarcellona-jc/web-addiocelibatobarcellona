@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { DEFAULT_OG_IMAGE } from "@/lib/seo";
 import { Phone, MessageCircle, Mail, MapPin, Clock } from "lucide-react";
 import { getContent } from "@/lib/content";
 import SiteFooter from "@/components/SiteFooter";
@@ -24,13 +25,13 @@ export async function generateMetadata(): Promise<Metadata> {
       type: "website",
       url: CANONICAL,
       siteName: "Addio al Celibato Barcellona",
-      images: [{ url: "/images/2017-ADDIO-SPICY-MIX-S.jpg", width: 1200, height: 630, alt: "Addio al Celibato Barcellona – Contatti" }],
+      images: [{ ...DEFAULT_OG_IMAGE, alt: "Addio al Celibato Barcellona – Contatti" }],
     },
     twitter: {
       card: "summary_large_image",
       title,
       description,
-      images: ["/images/2017-ADDIO-SPICY-MIX-S.jpg"],
+      images: [DEFAULT_OG_IMAGE.url],
     },
   };
 }

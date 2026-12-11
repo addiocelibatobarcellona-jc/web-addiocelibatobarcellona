@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import { SITE_URL, SITE_NAME, DEFAULT_OG_IMAGE, HOME_TITLE, HOME_DESCRIPTION } from "@/lib/seo";
 import type { NavLink } from "@/lib/content";
 import { Bebas_Neue, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
@@ -31,43 +32,23 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://addioalcelibato-barcellona.it"),
-  title: "Addio al Celibato Barcellona | Dal 2017 – Miglior Prezzo Garantito",
-  description:
-    "Organizziamo addii al celibato e al nubilato a Barcellona dal 2017. Spogliarellista, limousine, catamarano, discoteche, paddle surf e molto altro. Preventivo gratuito!",
+  metadataBase: new URL(SITE_URL),
+  title: HOME_TITLE,
+  description: HOME_DESCRIPTION,
   keywords:
     "addio al celibato barcellona, addio al nubilato barcellona, pacchetti celibato barcellona, festa addio celibato barcellona, spogliarellista barcellona, limousine barcellona, party boat barcellona, catamarano barcellona",
   authors: [{ name: "Addio al Celibato Barcellona" }],
+  // Site-wide OG defaults only. canonical and og:url are set per page (never here),
+  // so no page can inherit the home canonical by accident.
   openGraph: {
-    title: "Addio al Celibato Barcellona | Dal 2017",
-    description:
-      "La tua festa leggendaria a Barcellona. Miglior prezzo garantito dal 2017.",
+    siteName: SITE_NAME,
     locale: "it_IT",
     type: "website",
-    url: "https://addioalcelibato-barcellona.it/",
-    images: [
-      {
-        url: "/images/2017-ADDIO-SPICY-MIX-S.jpg",
-        width: 1200,
-        height: 630,
-        alt: "Addio al Celibato Barcellona – Festa leggendaria dal 2017",
-      },
-    ],
-    siteName: "Addio al Celibato Barcellona",
+    images: [DEFAULT_OG_IMAGE],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Addio al Celibato Barcellona | Dal 2017",
-    description:
-      "La tua festa leggendaria a Barcellona. Miglior prezzo garantito dal 2017.",
-    images: ["/images/2017-ADDIO-SPICY-MIX-S.jpg"],
-  },
-  alternates: {
-    canonical: "https://addioalcelibato-barcellona.it/",
-    languages: {
-      "it": "https://addioalcelibato-barcellona.it/",
-      "x-default": "https://addioalcelibato-barcellona.it/",
-    },
+    images: [DEFAULT_OG_IMAGE.url],
   },
   robots: {
     index: true,

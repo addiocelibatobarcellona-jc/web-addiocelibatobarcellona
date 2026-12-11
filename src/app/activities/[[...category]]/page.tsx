@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { DEFAULT_OG_IMAGE } from "@/lib/seo";
 import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
 import { getContent } from "@/lib/content";
@@ -47,13 +48,13 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
       type: "website",
       url: fullCanonical,
       siteName: "Addio al Celibato Barcellona",
-      images: [{ url: "/images/2017-ADDIO-SPICY-MIX-S.jpg", width: 1200, height: 630, alt: data.meta_title }],
+      images: [{ ...DEFAULT_OG_IMAGE, alt: data.meta_title }],
     },
     twitter: {
       card: "summary_large_image",
       title: `${data.meta_title} | Addio al Celibato Barcellona`,
       description: data.meta_desc,
-      images: ["/images/2017-ADDIO-SPICY-MIX-S.jpg"],
+      images: [DEFAULT_OG_IMAGE.url],
     },
   };
 }
@@ -275,9 +276,9 @@ export default async function ActivitiesPage({ params }: { params: Promise<Param
 
           {/* Filter pills */}
           <div style={{ display: "flex", gap: "0.5rem", flexWrap: "wrap" }}>
-            <FilterPill href="/attivita" label="Tutte" active={cat === "all"} />
-            <FilterPill href="/attivita/notturne" label="Notturne" active={cat === "night"} />
-            <FilterPill href="/attivita/pomeridiane" label="Pomeridiane" active={cat === "daytime"} />
+            <FilterPill href="/attivita/" label="Tutte" active={cat === "all"} />
+            <FilterPill href="/attivita/notturne/" label="Notturne" active={cat === "night"} />
+            <FilterPill href="/attivita/pomeridiane/" label="Pomeridiane" active={cat === "daytime"} />
           </div>
         </div>
       </section>
@@ -338,7 +339,7 @@ export default async function ActivitiesPage({ params }: { params: Promise<Param
           ))}
         </div>
         <a
-          href="/addio-al-celibato-barcellona-contatti"
+          href="/addio-al-celibato-barcellona-contatti/"
           className="neon-cta"
           style={{ marginTop: "2.5rem", display: "inline-flex", alignItems: "center", gap: "0.5rem" }}
         >

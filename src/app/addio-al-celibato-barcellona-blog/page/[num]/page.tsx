@@ -80,7 +80,7 @@ export default async function BlogPageNum({ params }: { params: Promise<Params> 
           {posts.map((post) => (
             <a
               key={post.slug}
-              href={`/${post.slug}`}
+              href={`/${post.slug}/`}
               style={{
                 display: "flex",
                 flexDirection: "column",
@@ -167,7 +167,7 @@ export default async function BlogPageNum({ params }: { params: Promise<Params> 
           {Array.from({ length: totalPages }, (_, i) => i + 1).map((p) => (
             <a
               key={p}
-              href={p === 1 ? "/addio-al-celibato-barcellona-blog" : `/addio-al-celibato-barcellona-blog/page/${p}`}
+              href={p === 1 ? "/addio-al-celibato-barcellona-blog/" : `/addio-al-celibato-barcellona-blog/page/${p}/`}
               style={{
                 display: "inline-flex", alignItems: "center", justifyContent: "center",
                 width: "40px", height: "40px",

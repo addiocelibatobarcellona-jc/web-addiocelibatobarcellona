@@ -1,4 +1,5 @@
 import { Metadata } from "next";
+import { SITE_URL, SITE_NAME, DEFAULT_OG_IMAGE, HOME_TITLE, HOME_DESCRIPTION } from "@/lib/seo";
 import Image from "next/image";
 import {
   ArrowUpRight, ArrowRight,
@@ -10,22 +11,35 @@ import { fetchPageSeo } from "@/sanity/lib/queries";
 import MagneticButton from "@/components/MagneticButton";
 import SiteFooter from "@/components/SiteFooter";
 
-const DEFAULT_TITLE = "Addio al Celibato Barcellona | Dal 2017 – Miglior Prezzo Garantito";
-const DEFAULT_DESC = "Organizziamo addii al celibato e al nubilato a Barcellona dal 2017. Spogliarellista, limousine, catamarano, discoteche, paddle surf e molto altro. Preventivo gratuito!";
 const DEFAULT_KEYWORDS = "addio al celibato barcellona, addio al nubilato barcellona, pacchetti celibato barcellona, festa addio celibato barcellona, spogliarellista barcellona, limousine barcellona, party boat barcellona, catamarano barcellona";
 
 export async function generateMetadata(): Promise<Metadata> {
   const seo = await fetchPageSeo("homePage");
+  const canonical = `${SITE_URL}/`;
+  // Title and description are fixed on purpose (SEO brief): Sanity's homePage
+  // metaTitle/metaDesc no longer override them.
   return {
-    title: seo.metaTitle ?? DEFAULT_TITLE,
-    description: seo.metaDesc ?? DEFAULT_DESC,
+    title: { absolute: HOME_TITLE },
+    description: HOME_DESCRIPTION,
     keywords: seo.metaKeywords ? seo.metaKeywords.join(", ") : DEFAULT_KEYWORDS,
     alternates: {
-      canonical: "https://addioalcelibato-barcellona.it/",
-      languages: {
-        "it": "https://addioalcelibato-barcellona.it/",
-        "x-default": "https://addioalcelibato-barcellona.it/",
-      },
+      canonical,
+      languages: { it: canonical, "x-default": canonical },
+    },
+    openGraph: {
+      siteName: SITE_NAME,
+      type: "website",
+      locale: "it_IT",
+      url: canonical,
+      title: HOME_TITLE,
+      description: HOME_DESCRIPTION,
+      images: [DEFAULT_OG_IMAGE],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: HOME_TITLE,
+      description: HOME_DESCRIPTION,
+      images: [DEFAULT_OG_IMAGE.url],
     },
   };
 }
@@ -282,7 +296,7 @@ export default async function HomePage() {
           {/* CTA + review badges */}
           <div style={{ animation: "hero-in 0.9s cubic-bezier(0.16,1,0.3,1) 0.4s both", display: "flex", flexDirection: "column", alignItems: "center" }}>
             <MagneticButton
-              href="/addio-al-celibato-barcellona-contatti"
+              href="/addio-al-celibato-barcellona-contatti/"
               className="neon-cta"
               style={{ flexShrink: 0 }}
               trackLabel="hero_preventivo_gratis"
@@ -387,7 +401,7 @@ export default async function HomePage() {
                   card,
                   <a
                     key={`cta-${i}`}
-                    href="/addio-al-celibato-barcellona-contatti"
+                    href="/addio-al-celibato-barcellona-contatti/"
                     className="grid-intercalated-cta"
                     style={{
                       display: "none", // shown only on mobile via CSS
@@ -415,7 +429,7 @@ export default async function HomePage() {
           NUBILATO PROMO BANNER — full-width clickable, right after grid
       ════════════════════════════════════════════════════════════════ */}
       <a
-        href="/addio-al-nubilato"
+        href="/addio-al-nubilato/"
         className="nubilato-promo-link"
         style={{
           display: "flex",
@@ -597,7 +611,7 @@ export default async function HomePage() {
           }}>
             {c.perche.highlight_text}
           </p>
-          <a href="/addio-al-celibato-barcellona-contatti" className="neon-cta">
+          <a href="/addio-al-celibato-barcellona-contatti/" className="neon-cta">
             PREVENTIVO GRATIS <ArrowUpRight size={18} />
           </a>
         </div>

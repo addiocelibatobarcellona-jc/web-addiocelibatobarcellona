@@ -1,4 +1,5 @@
 import { readFileSync } from "fs";
+import { normalizeLinks } from "@/lib/seo";
 import { join } from "path";
 import { client } from "@/sanity/lib/client";
 import { HOME_PAGE_QUERY } from "@/sanity/lib/queries";
@@ -132,6 +133,10 @@ const SITE_SETTINGS_QUERY = `*[_id == "siteSettings"][0]{
 }`;
 
 export async function getContent(): Promise<SiteContent> {
+  return normalizeLinks(await getRawContent());
+}
+
+async function getRawContent(): Promise<SiteContent> {
   const base = getJsonContent();
 
   try {

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { DEFAULT_OG_IMAGE } from "@/lib/seo";
 import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
 import SiteFooter from "@/components/SiteFooter";
@@ -15,13 +16,13 @@ export const metadata: Metadata = {
     type: "website",
     url: "https://addioalcelibato-barcellona.it/addio-al-celibato-barcellona-blog/",
     siteName: "Addio al Celibato Barcellona",
-    images: [{ url: "/images/2017-ADDIO-SPICY-MIX-S.jpg", width: 1200, height: 630, alt: "Blog Addio al Celibato Barcellona" }],
+    images: [{ ...DEFAULT_OG_IMAGE, alt: "Blog Addio al Celibato Barcellona" }],
   },
   twitter: {
     card: "summary_large_image",
     title: "Blog – Addio al Celibato Barcellona",
     description: "Idee e consigli per il tuo addio al celibato a Barcellona.",
-    images: ["/images/2017-ADDIO-SPICY-MIX-S.jpg"],
+    images: [DEFAULT_OG_IMAGE.url],
   },
 };
 
@@ -75,7 +76,7 @@ export default async function BlogPage() {
           {posts.map((post) => (
             <a
               key={post.slug}
-              href={`/${post.slug}`}
+              href={`/${post.slug}/`}
               style={{
                 display: "flex",
                 flexDirection: "column",
@@ -163,7 +164,7 @@ export default async function BlogPage() {
             {Array.from({ length: totalPages }, (_, i) => i + 1).map((p) => (
               <a
                 key={p}
-                href={p === 1 ? "/addio-al-celibato-barcellona-blog" : `/addio-al-celibato-barcellona-blog/page/${p}`}
+                href={p === 1 ? "/addio-al-celibato-barcellona-blog/" : `/addio-al-celibato-barcellona-blog/page/${p}/`}
                 style={{
                   display: "inline-flex", alignItems: "center", justifyContent: "center",
                   width: "40px", height: "40px",

@@ -30,7 +30,7 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
       locale: "it_IT",
       type: "article",
       siteName: "Addio al Celibato Barcellona",
-      images: [{ url: ogImage, width: 1200, height: 630, alt: post.title }],
+      images: [{ url: ogImage, alt: post.title }],
       publishedTime: post.date,
     },
     twitter: {
@@ -231,11 +231,11 @@ export default async function BlogPostPage({ params }: { params: Promise<Params>
               <p style={{ fontSize: "0.8rem", color: "rgba(255,255,255,0.6)", lineHeight: 1.55, marginBottom: "1.5rem" }}>
                 Organizziamo addii al celibato a Barcellona dal 2017. Contattaci senza impegno.
               </p>
-              <a href="/addio-al-celibato-barcellona-contatti" className="neon-cta" style={{ width: "100%", justifyContent: "center" }}>
+              <a href="/addio-al-celibato-barcellona-contatti/" className="neon-cta" style={{ width: "100%", justifyContent: "center" }}>
                 SCRIVICI ORA <ArrowUpRight size={14} />
               </a>
               <a
-                href="/addio-al-celibato-barcellona-blog"
+                href="/addio-al-celibato-barcellona-blog/"
                 style={{
                   display: "block", marginTop: "1.25rem",
                   fontSize: "0.72rem", letterSpacing: "0.15em", textTransform: "uppercase",

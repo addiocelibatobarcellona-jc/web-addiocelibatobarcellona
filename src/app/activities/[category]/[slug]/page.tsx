@@ -121,9 +121,10 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
       title: metaTitle,
       description: metaDesc,
       url: canonical,
+      siteName: "Addio al Celibato Barcellona",
       locale: "it_IT",
       type: "website",
-      images: [{ url: ogImage, width: 1200, height: 630, alt: activity.name }],
+      images: [{ url: ogImage, alt: activity.name }],
     },
     twitter: {
       card: "summary_large_image",
@@ -211,7 +212,7 @@ export default async function ActivityDetailPage({ params }: { params: Promise<P
     legacyImage
   ) ?? legacyImage;
   const italianCat = toItalianCategory(category);
-  const backHref = `/attivita/${italianCat}`;
+  const backHref = `/attivita/${italianCat}/`;
   const categoryLabel = italianCat === "notturne" ? "ATTIVITÀ NOTTURNE" : "ATTIVITÀ POMERIDIANE";
   const jsonLd = buildActivityJsonLd(activity, category, heroImage);
   const breadcrumbLd = buildBreadcrumbJsonLd(activity, category);
